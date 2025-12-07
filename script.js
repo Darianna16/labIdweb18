@@ -1,0 +1,69 @@
+// Ejercicio 3
+const ex3=()=> {
+  fetch("https://jsonplaceholder.typicode.com/users/10")
+    .then(response => response.json())
+    .then(usuario => {
+      console.log("Name:", usuario.name);
+      console.log("Username:", usuario.username);
+      console.log("Email:", usuario.email);
+    })
+    .catch(error => console.error("Error:", error));
+}
+// Ejercicio 4 
+const ex4=async()=> {
+  try {
+    const respuesta = await fetch("https://jsonplaceholder.typicode.com/users/10");
+    const usuario = await respuesta.json();
+    console.log("Name:", usuario.name);
+    console.log("Username:", usuario.username);
+    console.log("Email:", usuario.email);
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+// Ejercicio 5 
+const ex5=()=> {
+  fetch("https://jsonplaceholder.typicode.com/users")
+    .then(response => response.json())
+    .then(usuarios => {
+      usuarios.forEach(user => console.log(user.name));
+    })
+    .catch(error => console.error("Error:", error));
+}
+// Ejercicio 6
+const ex6=async()=> {
+  try {
+    const respuesta = await fetch("https://jsonplaceholder.typicode.com/users");
+    const usuarios = await respuesta.json();
+    usuarios.forEach(user => console.log(user.name));
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+// Ejercicio 11 
+const ex11 = () => {
+  const regexPassword = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+  console.log(regexPassword.test("Clave123")); 
+}
+// Ejercicio 12 
+const ex12 = () => {
+  const regexURL = /https:\/\/[^\s]+/g;
+  console.log("https://google.com".match(regexURL));
+}
+// Ejercicio 13 
+const ex13 = () => {
+  const regexQuitarHTML = /<[^>]*>/g;
+  const texto = "<h1>Hola</h1>";
+  console.log(texto.replace(regexQuitarHTML, "")); 
+}
+// Ejercicio 14 
+const ex14 = () => {
+  const regexOraciones = /[^.!?]+/g;
+  const texto = "Hola. Cómo estás? Bien!";
+  console.log(texto.match(regexOraciones)); 
+}
+// Ejercicio 15 
+const ex15 = () => {
+  const regexFecha = /^\d{2}\/\d{2}\/\d{4}$/;
+  console.log(regexFecha.test("20/08/2007"));
+}
